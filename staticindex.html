@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CryptoNova</title>
+<style>
+:root{--bg:#f3f1fb;--card:#ffffffcc;--line:#00000018;--tx:#16172a;--mu:#6b7090;--up:#0aa56b;--dn:#e0304f;--gold:#d99a0b;--pk:#7a4dff;--hd:#f3f1fbdd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b16;--card:#ffffff0f;--line:#ffffff1a;--tx:#e8ecf8;--mu:#8b95b3;--up:#2ee59d;--dn:#ff5b7a;--gold:#f7b731;--pk:#8a5bff;--hd:#070b16dd}}
+:root[data-theme="dark"]{--bg:#070b16;--card:#ffffff0f;--line:#ffffff1a;--tx:#e8ecf8;--mu:#8b95b3;--up:#2ee59d;--dn:#ff5b7a;--gold:#f7b731;--pk:#8a5bff;--hd:#070b16dd}
+*{box-sizing:border-box;margin:0}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 380px at 8% 0,#7a4dff40,transparent),radial-gradient(500px 420px at 95% 15%,#f7b73130,transparent),radial-gradient(450px 350px at 50% 100%,#00d4ff25,transparent)}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4vw;position:sticky;top:env(safe-area-inset-top,0px);backdrop-filter:blur(14px);background:var(--hd);border-bottom:1px solid var(--line);z-index:5}
+.brand{display:flex;align-items:center;gap:14px}
+h1{font-size:1.35rem}h1 span{background:linear-gradient(90deg,var(--gold),var(--pk));-webkit-background-clip:text;color:transparent}
+small{color:var(--mu)}
+.scene{width:46px;height:46px;perspective:450px}
+.coin{width:46px;height:46px;position:relative;transform-style:preserve-3d;animation:spin 5s linear infinite}
+.coin .f,.coin i{position:absolute;inset:0;border-radius:50%}
+.f{display:grid;place-items:center;font-weight:900;font-size:23px;color:#3b2a00;background:radial-gradient(circle at 30% 30%,#fff3b0,#f7b731 55%,#b8800b);border:3px solid #ffd76a;backface-visibility:hidden}
+.f.a{transform:translateZ(6px)}.f.b{transform:rotateY(180deg) translateZ(6px)}
+.coin i{background:#c58d10;transform:translateZ(var(--z))}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.pill{padding:7px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:.75rem;color:var(--up);white-space:nowrap}
+.nodot::before{display:none!important}.pill::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--up);margin-right:6px;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+main{padding:18px 4vw 30px}
+.demo{background:#f7b73126;border:1px solid #f7b73166;color:var(--gold);border-radius:12px;padding:10px 14px;font-size:.8rem;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(10px);transition:.3s}
+.stats .card:hover{transform:translateY(-4px) rotateX(5deg);box-shadow:0 12px 28px #7a4dff33}
+.card b{display:block;font-size:1.35rem;margin-top:4px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button,.chips button{padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;font-weight:600;font-size:.85rem}
+.tabs button.on{background:linear-gradient(90deg,var(--gold),var(--pk));color:#120a00;border:0}
+.tabs input{flex:1;min-width:140px;padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--tx);outline:0}
+.chips{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.chips button.on{border-color:var(--gold);color:var(--gold)}
+.wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:var(--card);max-height:70vh}
+table{width:100%;border-collapse:collapse;min-width:800px}
+th{font-size:.7rem;text-transform:uppercase;color:var(--mu);text-align:start;padding:12px 10px;position:sticky;top:0;background:var(--bg)}
+td{padding:10px;border-top:1px solid var(--line);font-size:.88rem}
+tr:hover td{background:#7a4dff12}
+.sym{font-weight:700}
+.badge{padding:4px 11px;border-radius:99px;font-size:.7rem;font-weight:800;white-space:nowrap}
+.STRONG-BUY{background:#2ee59d38;color:var(--up)}.BUY{background:#2ee59d1c;color:var(--up)}.HOLD{background:#8b95b333;color:var(--mu)}.SELL{background:#ff5b7a1c;color:var(--dn)}.STRONG-SELL{background:#ff5b7a38;color:var(--dn)}
+.HIGH{background:#ff5b7a33;color:var(--dn)}.MEDIUM{background:#f7b73133;color:var(--gold)}.LOWER{background:#2ee59d26;color:var(--up)}
+.news{display:block;text-decoration:none;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px;transition:.25s}
+.news:hover{transform:translateX(6px);border-color:var(--pk)}
+.news b{display:block;margin-bottom:8px;font-weight:600;font-size:.92rem}
+.tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:.68rem;font-weight:700;margin:0 6px 4px 0;background:#8a5bff33;color:var(--pk)}
+.tag.who{background:#f7b73133;color:var(--gold)}.tag.BULLISH{background:#2ee59d26;color:var(--up)}.tag.BEARISH{background:#ff5b7a26;color:var(--dn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.grid p{font-size:.82rem;color:var(--mu);margin:5px 0}
+a.card{text-decoration:none;color:var(--tx)}a.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:20px}
+.sec{margin:4px 0 10px;font-size:1rem}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px}
+.rh{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.why{display:inline-block;font-size:.68rem;padding:2px 8px;border-radius:99px;background:#8a5bff22;margin:0 4px 4px 0;color:var(--mu)}
+.why.up{color:var(--up)}.why.dn{color:var(--dn)}
+.bl{line-height:1.85;font-size:.88rem}
+.hide{display:none}
+.warn{margin-top:22px;font-size:.75rem;color:var(--mu);text-align:center}
+.flash{animation:fl .8s}@keyframes fl{from{background:#7a4dff40}}
+</style></head><body>
+<header>
+  <div class="brand">
+    <div class="scene"><div class="coin"><div class="f a">N</div><div class="f b">N</div><i style="--z:-5px"></i><i style="--z:-2.5px"></i><i style="--z:0"></i><i style="--z:2.5px"></i><i style="--z:5px"></i></div></div>
+    <div><h1>Crypto<span>Nova</span></h1><small data-i="Spot Analyzer">Spot Analyzer</small></div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center"><button class="pill nodot" id="lang" style="cursor:pointer;color:var(--tx)">العربية</button><div class="pill" id="upd">Live</div></div>
+</header>
+<main>
+  <section class="stats">
+    <div class="card"><small data-i="Market Mood (BTC)">Market Mood (BTC)</small><b id="mood">-</b></div>
+    <div class="card"><small data-i="BTC 24h">BTC 24h</small><b id="btc">-</b></div>
+    <div class="card"><small data-i="Buy Signals">Buy Signals</small><b id="buys" class="up">-</b></div>
+    <div class="card"><small data-i="Sell Signals">Sell Signals</small><b id="sells" class="dn">-</b></div>
+  </section>
+  <div class="tabs">
+    <button class="on" data-t="top" data-i="Top 100">Top 100</button><button data-t="radar" data-i="Smart Money">Smart Money</button><button data-t="news" data-i="News & Whales">News &amp; Whales</button><button data-t="dex" data-i="New SOL/ETH Tokens">New SOL/ETH Tokens</button><button data-t="up" data-i="Listings">Listings</button><button data-t="src" data-i="Sources">Sources</button>
+    <input id="q" placeholder="Search coin...">
+  </div>
+  <section id="top" class="panel"><div class="wrap"><table><thead><tr><th>#</th><th data-i="Coin">Coin</th><th data-i="Price">Price</th><th data-i="24h">24h</th><th data-i="Volume">Volume</th><th data-i="RSI">RSI</th><th data-i="Support / Resist">Support / Resist</th><th data-i="Chart">Chart</th><th data-i="Signal">Signal</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+  <section id="radar" class="panel hide">
+    <div class="card" id="brief" style="margin-bottom:16px"></div>
+    <div class="cols">
+      <div><h3 class="sec up" data-i="Likely Up">Likely Up</h3><div id="r_up"></div></div>
+      <div><h3 class="sec" style="color:var(--gold)" data-i="Wait">Wait</h3><div id="r_wait"></div></div>
+      <div><h3 class="sec dn" data-i="Downside Risk">Downside Risk</h3><div id="r_down"></div></div>
+    </div>
+    <h3 class="sec" data-i="Institutional Holders">Institutional Holders</h3>
+    <div class="wrap" style="margin-bottom:18px"><table style="min-width:420px"><thead><tr><th data-i="Asset">Asset</th><th data-i="Company">Company</th><th data-i="Holdings">Holdings</th><th data-i="% of supply">% of supply</th></tr></thead><tbody id="inst"></tbody></table></div>
+    <h3 class="sec" data-i="Track Record">Track Record</h3><div id="track"></div>
+    <p class="warn" data-i="Scores combine technical indicators, volume spikes, buy pressure, top-trader positioning and investor news. Not financial advice.">Scores combine technical indicators, volume spikes, buy pressure, top-trader positioning and investor news. Not financial advice.</p>
+  </section>
+  <section id="news" class="panel hide"><div class="chips"><button class="on" data-f="all" data-i="All">All</button><button data-f="people" data-i="Big Investors">Big Investors</button><button data-f="launch" data-i="Launches/Airdrops">Launches/Airdrops</button></div><div id="newslist"></div></section>
+  <section id="dex" class="panel hide"><div class="wrap"><table><thead><tr><th data-i="Chain">Chain</th><th data-i="Token">Token</th><th data-i="Price">Price</th><th data-i="Liquidity">Liquidity</th><th data-i="Vol 24h">Vol 24h</th><th data-i="24h">24h</th><th data-i="Age">Age</th><th data-i="Risk">Risk</th></tr></thead><tbody id="dexrows"></tbody></table></div></section>
+  <section id="up" class="panel hide"><div id="cards" class="grid"></div></section>
+  <section id="src" class="panel hide"><div id="srcs" class="grid"></div></section>
+  <p class="warn" data-i="Disclaimer: Analysis is based on technical indicators only and is not financial advice. Trading involves risk of loss.">Disclaimer: Analysis is based on technical indicators only and is not financial advice. Trading involves risk of loss.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let lang="en";const AR={"Spot Analyzer": "محلل التداول الفوري", "Market Mood (BTC)": "حالة السوق (BTC)", "BTC 24h": "BTC خلال 24 ساعة", "Buy Signals": "إشارات الشراء", "Sell Signals": "إشارات البيع", "Top 100": "أفضل 100", "News & Whales": "الأخبار والحيتان", "New SOL/ETH Tokens": "عملات SOL/ETH الجديدة", "Listings": "الإدراجات", "Sources": "المصادر", "Search coin...": "ابحث عن عملة...", "Coin": "العملة", "Price": "السعر", "24h": "24س", "Volume": "الحجم", "Support / Resist": "الدعم / المقاومة", "Chart": "الرسم", "Signal": "الإشارة", "Chain": "الشبكة", "Token": "الرمز", "Liquidity": "السيولة", "Vol 24h": "حجم 24س", "Age": "العمر", "Risk": "المخاطرة", "All": "الكل", "Big Investors": "كبار المستثمرين", "Launches/Airdrops": "الإطلاقات والإسقاطات", "Disclaimer: Analysis is based on technical indicators only and is not financial advice. Trading involves risk of loss.": "إخلاء مسؤولية: التحليل مبني على المؤشرات الفنية فقط وليس نصيحة مالية. التداول ينطوي على مخاطر الخسارة.", "BULLISH": "صاعد", "BEARISH": "هابط", "NEUTRAL": "محايد", "STRONG BUY": "شراء قوي", "BUY": "شراء", "HOLD": "انتظار", "SELL": "بيع", "STRONG SELL": "بيع قوي", "N/A": "غير متاح", "HIGH": "عالية", "MEDIUM": "متوسطة", "LOWER": "أقل", "LIVE": "مباشر", "UPCOMING": "قريباً", "LAUNCH": "إطلاق", "Live": "مباشر", "Demo": "تجريبي", "Outlook": "التوقعات", "LIKELY UP": "احتمال الصعود", "NEUTRAL / WAIT": "محايد / انتظار", "DOWNSIDE RISK": "مخاطر هبوط", "Airdrop/Launchpool: higher hype and volume at start": "إسقاط/لانش بول: اهتمام وحجم تداول أعلى في البداية", "Seed Tag: high risk, volatile": "وسم Seed: مخاطرة عالية وتقلب شديد", "Spot listing: sharp pump/dump is common at listing": "إدراج فوري: الارتفاع والهبوط الحاد شائع عند الإدراج", "Binance announcement": "إعلان من Binance", "RSI 54, sideways trend": "RSI 54، اتجاه عرضي"};
+const t=s=>lang=="ar"&&AR[s]||s;
+const ago=m=>lang=="ar"?`قبل ${m} دقيقة`:`${m} min ago`;
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+ $("#q").placeholder=t("Search coin...");$("#lang").textContent=lang=="ar"?"EN":"العربية";
+ render();renderNews();renderDex();renderUp();renderSrc();renderRadar()}
+let seed=42;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const fmt=n=>n>=1?n.toLocaleString(undefined,{maximumFractionDigits:2}):n.toPrecision(3);
+const vol=v=>v>=1e9?(v/1e9).toFixed(2)+"B":(v/1e6).toFixed(1)+"M";
+function ema(v,n){const k=2/(n+1);let e=v[0];return v.map(x=>e=x*k+e*(1-k))}
+function rsi(c,n=14){let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}g/=n;l/=n;
+ for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l?100-100/(1+g/l):100}
+const lab=s=>s>=3?"STRONG BUY":s>=1?"BUY":s==0?"HOLD":s>-3?"SELL":"STRONG SELL";
+function analyze(c){const r=rsi(c),e20=ema(c,20).at(-1),e50=ema(c,50).at(-1);
+ const m=ema(c,12).map((a,i)=>a-ema(c,26)[i]),h=m.at(-1)-ema(m,9).at(-1);
+ let s=(c.at(-1)>e20?1:-1)+(e20>e50?1:-1)+(h>0?1:-1)+(r<30?1:r>70?-1:0);
+ const w=c.slice(-24);return{rsi:+r.toFixed(1),score:s,signal:lab(s),support:Math.min(...w),res:Math.max(...w)}}
+const SYMS="BTC ETH BNB SOL XRP DOGE ADA TRX AVAX LINK DOT TON SHIB LTC BCH NEAR UNI APT ICP ETC XLM FIL ATOM ARB OP INJ SUI HBAR VET MKR AAVE RNDR GRT STX IMX TIA SEI PEPE WIF BONK FET RUNE ALGO FLOW EGLD THETA AXS SAND MANA CHZ GALA CRV LDO SNX COMP 1INCH ENS DYDX PENDLE JUP PYTH W ENA ONDO TAO WLD JASMY FLOKI NOT ORDI EOS XTZ KAVA ZEC DASH NEO IOTA QNT KSM ZIL BAT ENJ ANKR LRC CELO ROSE MINA GMT APE BLUR CFX AR TRUMP GLM KAS ACH CKB TWT SUSHI YFI RVN ICX XEC".split(" ").slice(0,100);
+const coins=SYMS.map((s,i)=>{const p=Math.exp(11-i*0.12+rnd()*2);const c=[p];let dr=(rnd()-.45)*.004;
+ for(let k=1;k<100;k++)c.push(c[k-1]*(1+dr+(rnd()-.5)*.025));
+ return{rank:i+1,symbol:s,c,open:c[75],vol:Math.exp(21-i*.07+rnd()),vr:.6+rnd()*2.2,bp:.42+rnd()*.2,tl:.35+rnd()*.35,nb:rnd()<.15?1:0,ne:rnd()<.1?1:0}});
+let NF="all";
+function render(){const q=$("#q").value.toUpperCase();
+ const rows=LIVE?LIVE.top.map(x=>({...x,p:x.price,ch:x.change,res:x.resistance,c:x.spark,vol:x.volume})):coins.map(x=>{const a=analyze(x.c),p=x.c.at(-1);return{...x,...a,p,ch:(p/x.open-1)*100}});
+ const b=rows.find(r=>r.symbol=="BTC");
+ $("#mood").textContent=t(b.score>=1?"BULLISH":b.score<=-1?"BEARISH":"NEUTRAL");$("#mood").className=b.score>=1?"up":b.score<=-1?"dn":"";
+ $("#btc").textContent=b.ch.toFixed(2)+"%";$("#btc").className=b.ch>=0?"up":"dn";
+ $("#buys").textContent=rows.filter(r=>r.score>=1).length;$("#sells").textContent=rows.filter(r=>r.score<=-1).length;
+ $("#upd").textContent=t(LIVE?"Live":"Demo")+" "+new Date().toLocaleTimeString();
+ $("#rows").innerHTML=rows.filter(r=>r.symbol.includes(q)).map(r=>{const w=r.c.slice(-24),mn=Math.min(...w),mx=Math.max(...w),d=mx-mn||1;
+  const pts=w.map((v,i)=>`${i*3.9},${28-(v-mn)/d*26}`).join(" ");
+  return`<tr><td>${r.rank}</td><td class="sym">${r.symbol}<small>/USDT</small></td><td>$${fmt(r.p)}</td><td class="${r.ch>=0?"up":"dn"}">${r.ch.toFixed(2)}%</td><td>$${vol(r.vol)}</td><td>${r.rsi??"-"}</td><td><small>${fmt(r.support)} / ${fmt(r.res)}</small></td><td><svg width="90" height="30"><polyline points="${pts}" fill="none" stroke="${r.ch>=0?"#2ee59d":"#ff5b7a"}" stroke-width="2"/></svg></td><td><span class="badge ${r.signal.replace(" ","-")}">${t(r.signal)}</span></td></tr>`}).join("")}
+const NEWS=[
+["Trump-linked wallet adds $12M of TRUMP tokens as memecoin volume jumps","CoinDesk",3,["TRUMP"],["Trump"],"BULLISH",0],
+["Elon Musk posts Dogecoin meme again; DOGE jumps 6% in an hour","Cointelegraph",7,["DOGE"],["Musk"],"BULLISH",0],
+["BlackRock ETH ETF sees record weekly inflow as Ethereum holds key level","The Block",12,["ETH"],["BlackRock"],"BULLISH",0],
+["Saylor’s MicroStrategy announces fresh Bitcoin purchase worth $450M","Decrypt",18,["BTC"],["Saylor","MicroStrategy"],"BULLISH",0],
+["Whale moves 40,000 ETH to Binance, raising sell-off fears","CryptoSlate",25,["ETH"],["Whale"],"BEARISH",0],
+["Solana ecosystem project confirms token launch (TGE) and airdrop date","CoinDesk",34,["SOL","token"],[],"BULLISH",1],
+["Vitalik outlines next Ethereum upgrade roadmap for lower fees","Cointelegraph",48,["ETH"],["Vitalik"],"NEUTRAL",0],
+["Justin Sun-linked wallet sells $20M of altcoins after rally","The Block",61,["token"],["Justin Sun"],"BEARISH",0],
+["New Base memecoin presale opens, airdrop for early holders announced","Decrypt",75,["Base","memecoin"],[],"NEUTRAL",1]];
+function renderNews(){const l=getNews().filter(n=>NF=="all"||(NF=="people"&&n[4].length)||(NF=="launch"&&n[6]));
+ $("#newslist").innerHTML=l.map(n=>`<a class="news" href="${n[7]||"#news"}" target="_blank" rel="noopener"><b>${n[0]}</b>${n[4].map(p=>`<span class="tag who">${p}</span>`).join("")}${n[3].map(c=>`<span class="tag">${c}</span>`).join("")}<span class="tag ${n[5]}">${t(n[5])}</span>${n[6]?'<span class="tag">'+t("LAUNCH")+'</span>':""}<small>${n[1]} - ${ago(n[2])}</small></a>`).join("")}
+const DEX=[["solana","PEPE2","SolPepe",.00042,84000,210000,35,2,"MEDIUM"],["solana","WIZ","Wizard AI",.0071,12000,9000,-18,.6,"HIGH"],["ethereum","NOVA","Nova Protocol",.31,950000,1200000,9,14,"LOWER"],["base","BLU","Blue Base",.0019,43000,88000,120,3,"MEDIUM"],["solana","MOON","MoonCat",.00008,5200,3100,-42,.3,"HIGH"],["ethereum","ZAP","ZapSwap",1.12,2100000,640000,4,30,"LOWER"],["base","DEGN","Degen Frog",.0003,9000,15000,260,1.2,"HIGH"]];
+function renderDex(){const q=$("#q").value.toUpperCase();$("#dexrows").innerHTML=getDex().filter(d=>d[1].includes(q)||d[2].toUpperCase().includes(q)).map(d=>`<tr><td>${d[0]}</td><td class="sym">${d[1]} <small>${d[2]}</small></td><td>$${fmt(d[3])}</td><td>$${vol(d[4])}</td><td>$${vol(d[5])}</td><td class="${d[6]>=0?"up":"dn"}">${d[6]}%</td><td>${d[7]}h</td><td><span class="badge ${d[8]}">${t(d[8])}</span></td></tr>`).join("")}
+const UP=[["Binance Will List Nova (NOVA) with Seed Tag applied","UPCOMING","NEUTRAL / WAIT","Spot listing: sharp pump/dump is common at listing"],["Binance HODLer Airdrops: Zap (ZAP)","UPCOMING","LIKELY UP","Airdrop/Launchpool: higher hype and volume at start"],["Binance Launchpool: Blu (BLU)","LIVE","NEUTRAL / WAIT","RSI 54, sideways trend"],["Binance Will List Degen (DEGN)","UPCOMING","DOWNSIDE RISK","Seed Tag: high risk, volatile"]];
+function renderUp(){$("#cards").innerHTML=getUp().map(u=>`<div class="card"><span class="badge ${u[1]=="LIVE"?"BUY":"HOLD"}">${t(u[1])}</span><h3 style="margin:8px 0;font-size:.95rem">${u[0]}</h3><p><b class="${u[2].startsWith("LIKELY")?"up":u[2].startsWith("DOWNSIDE")?"dn":""}" style="font-size:.9rem">${t("Outlook")}: ${t(u[2])}</b></p><p>- ${t(u[3])}</p></div>`).join("")}
+const SRC=[["CoinMarketCap Upcoming", "https://coinmarketcap.com/upcoming/", "New and upcoming coins", "عملات جديدة وقادمة"], ["CoinGecko New Coins", "https://www.coingecko.com/en/new-cryptocurrencies", "Newly listed coins", "عملات مدرجة حديثاً"], ["DexScreener", "https://dexscreener.com/", "Live DEX tokens", "عملات المنصات اللامركزية مباشرة"], ["Birdeye", "https://birdeye.so/", "Solana tokens", "عملات سولانا"], ["Solscan", "https://solscan.io/", "Solana explorer", "مستكشف سولانا"], ["Etherscan", "https://etherscan.io/", "Ethereum explorer", "مستكشف إيثريوم"], ["Pump.fun", "https://pump.fun/", "Solana memecoin launches", "إطلاقات ميم كوين على سولانا"], ["DefiLlama Airdrops", "https://defillama.com/airdrops", "Airdrops list", "قائمة الإسقاطات الجوية"], ["DropsTab", "https://dropstab.com/", "Unlocks, ICOs, airdrops", "فك القفل والاكتتابات والإسقاطات"], ["CryptoRank ICO", "https://cryptorank.io/ico", "ICO / IDO calendar", "تقويم الاكتتابات"], ["Arkham Intel", "https://intel.arkm.com/", "Whale wallets", "محافظ الحيتان"], ["Whale Alert", "https://whale-alert.io/", "Large transfers", "التحويلات الكبيرة"], ["Lookonchain", "https://x.com/lookonchain", "On-chain whale moves", "تحركات الحيتان على السلسلة"], ["Nansen", "https://www.nansen.ai/", "Smart money tracking", "تتبع الأموال الذكية"], ["Coinglass", "https://www.coinglass.com/", "Liquidations and funding", "التصفية والتمويل"], ["CoinDesk", "https://www.coindesk.com/", "News", "أخبار"], ["Cointelegraph", "https://cointelegraph.com/", "News", "أخبار"], ["Binance Announcements", "https://www.binance.com/en/support/announcement", "Official listings", "الإدراجات الرسمية"]];
+function renderSrc(){$("#srcs").innerHTML=SRC.map(s=>`<a class="card" href="${s[1]}" target="_blank" rel="noopener"><b style="font-size:.95rem">${s[0]}</b><p>${lang=="ar"?s[3]:s[2]}</p></a>`).join("")}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("hide",p.id!==b.dataset.t))});
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chips button").forEach(x=>x.classList.remove("on"));b.classList.add("on");NF=b.dataset.f;renderNews()});
+$("#q").oninput=()=>{render();renderDex()};
+function tick(){if(LIVE)return;coins.forEach(x=>{x.c.push(x.c.at(-1)*(1+(rnd()-.5)*.012));x.c.shift()});render();renderRadar()}
+Object.assign(AR,{"Smart Money": "الأموال الذكية", "Likely Up": "احتمال الصعود", "Wait": "انتظار", "Downside Risk": "مخاطر هبوط", "Daily Brief": "الملخص اليومي", "Market mood": "حالة السوق", "Top picks": "أفضل الترشيحات", "Watch out": "احذر", "New listings": "الإدراجات الجديدة", "Investor headlines": "أخبار المستثمرين", "Institutional Holders": "حيازات المؤسسات", "Asset": "الأصل", "Company": "الشركة", "Holdings": "الحيازة", "% of supply": "% من المعروض", "Track Record": "سجل الأداء", "Hit rate": "نسبة الإصابة", "Tracking starts tomorrow": "يبدأ التتبع غدًا", "Scores combine technical indicators, volume spikes, buy pressure, top-trader positioning and investor news. Not financial advice.": "تجمع النتائج بين المؤشرات الفنية وارتفاع الحجم وضغط الشراء ومراكز كبار المتداولين وأخبار المستثمرين. ليست نصيحة مالية."});
+const TPL={en:{tech:"Technical: {0}",vol_up:"Volume {0}x above average",vol_dn:"Heavy selling volume ({0}x)",buy:"Buy pressure {0}%",sell:"Sell pressure {0}%",tl_long:"Top traders {0}% long",tl_short:"Top traders {0}% short",news:"Investor news: {0} bullish / {1} bearish"},
+ar:{tech:"فني: {0}",vol_up:"الحجم أعلى من المتوسط بـ {0}x",vol_dn:"حجم بيع كثيف ({0}x)",buy:"ضغط شراء {0}%",sell:"ضغط بيع {0}%",tl_long:"كبار المتداولين {0}% شراء",tl_short:"كبار المتداولين {0}% بيع",news:"أخبار المستثمرين: {0} إيجابي / {1} سلبي"}};
+const whyTxt=w=>{let a=[].concat(w[1]);if(w[0]=="tech")a=[t(a[0])];return TPL[lang][w[0]].replace(/\{(\d)\}/g,(m,i)=>a[i])};
+function demoRadar(){const rows=coins.map(x=>{const a=analyze(x.c),p=x.c.at(-1),ch=(p/x.open-1)*100,why=[["tech",a.signal]];let sc=a.score;
+ if(x.vr>=1.8){if(ch>0){sc++;why.push(["vol_up",+x.vr.toFixed(1)])}else{sc--;why.push(["vol_dn",+x.vr.toFixed(1)])}}
+ if(x.bp>.55){sc++;why.push(["buy",Math.round(x.bp*100)])}else if(x.bp<.45){sc--;why.push(["sell",Math.round((1-x.bp)*100)])}
+ if(x.tl>.6){sc++;why.push(["tl_long",Math.round(x.tl*100)])}else if(x.tl<.4){sc--;why.push(["tl_short",Math.round((1-x.tl)*100)])}
+ if(x.nb||x.ne){sc+=x.nb-x.ne;why.push(["news",[x.nb,x.ne]])}
+ return{symbol:x.symbol,price:p,change:ch,score:sc,why,verdict:sc>=4?"LIKELY UP":sc<=-2?"DOWNSIDE RISK":"NEUTRAL / WAIT"}});
+ const by=v=>rows.filter(r=>r.verdict==v),up=by("LIKELY UP").sort((a,b)=>b.score-a.score),wait=by("NEUTRAL / WAIT").sort((a,b)=>b.score-a.score),down=by("DOWNSIDE RISK").sort((a,b)=>a.score-b.score);
+ return{up:up.slice(0,10),wait:wait.slice(0,10),down:down.slice(0,10),counts:{up:up.length,wait:wait.length,down:down.length}}}
+const DEMO_INST=[["bitcoin","Strategy",640000,3.05],["bitcoin","MARA Holdings",50000,.24],["bitcoin","Riot Platforms",19000,.09],["ethereum","BitMine Immersion",3000000,2.48],["ethereum","SharpLink Gaming",860000,.71]];
+const DEMO_TRACK=[{date:"2026-12-12",hit_rate:70,picks:[{symbol:"SOL",change:3.2,hit:true},{symbol:"LINK",change:1.4,hit:true},{symbol:"ADA",change:-.8,hit:false},{symbol:"DOGE",change:-2.1,hit:true},{symbol:"APT",change:-1.5,hit:true}]}];
+function renderRadar(){const L=LIVE&&LIVE.radar&&LIVE.radar.counts,R=L?LIVE.radar:demoRadar();
+ const a0=analyze(coins[0].c),B=LIVE&&LIVE.brief&&LIVE.brief.date?LIVE.brief:{date:new Date().toISOString().slice(0,10),mood:a0.score>=1?"BULLISH":a0.score<=-1?"BEARISH":"NEUTRAL",btc:(coins[0].c.at(-1)/coins[0].open-1)*100,up:R.up.slice(0,5).map(x=>x.symbol),down:R.down.slice(0,5).map(x=>x.symbol),headlines:NEWS.filter(n=>n[4].length).slice(0,3).map(n=>({title:n[0],link:"#radar",source:n[1]}))};
+ const ls=getUp(),lc=k=>ls.filter(u=>u[2]==k).length;
+ $("#brief").innerHTML=`<h3 class="sec">${t("Daily Brief")} - ${B.date}</h3><div class="bl"><div>${t("Market mood")}: <b>${t(B.mood)}</b> (BTC ${(+B.btc).toFixed(2)}%)</div>
+ <div>${t("Likely Up")}: <b class="up">${R.counts.up}</b> | ${t("Wait")}: <b>${R.counts.wait}</b> | ${t("Downside Risk")}: <b class="dn">${R.counts.down}</b></div>
+ <div>${t("Top picks")}: <b class="up">${B.up.join(", ")||"-"}</b></div><div>${t("Watch out")}: <b class="dn">${B.down.join(", ")||"-"}</b></div>
+ <div>${t("New listings")}: ${lc("LIKELY UP")} ${t("Likely Up")} | ${lc("NEUTRAL / WAIT")} ${t("Wait")} | ${lc("DOWNSIDE RISK")} ${t("Downside Risk")}</div>
+ ${(B.headlines||[]).length?`<div style="margin-top:6px"><b>${t("Investor headlines")}</b></div>`+B.headlines.map(x=>`<div>- <a href="${x.link}" target="_blank" rel="noopener" style="color:var(--gold)">${x.title}</a> <small>(${x.source})</small></div>`).join(""):""}</div>`;
+ const card=r=>`<div class="rc"><div class="rh"><b>${r.symbol}</b><span class="${r.change>=0?"up":"dn"}">${r.change.toFixed(2)}%</span><small>$${fmt(r.price)}</small><span class="badge ${r.score>=4?"BUY":r.score<=-2?"SELL":"HOLD"}">${r.score>0?"+":""}${r.score}</span></div>${r.why.map(w=>`<span class="why">${whyTxt(w)}</span>`).join("")}</div>`;
+ for(const [id,k] of [["r_up","up"],["r_wait","wait"],["r_down","down"]])$("#"+id).innerHTML=R[k].map(card).join("")||"<small>-</small>";
+ const T=LIVE&&LIVE.treasury,inst=T&&(T.bitcoin||[]).length?[].concat(...["bitcoin","ethereum"].map(s=>(T[s]||[]).map(c=>[s,c.name,c.holdings,c.pct]))):DEMO_INST;
+ $("#inst").innerHTML=inst.map(i=>`<tr><td>${i[0]=="bitcoin"?"BTC":"ETH"}</td><td class="sym">${i[1]}</td><td>${(+i[2]).toLocaleString()}</td><td>${i[3]!=null?(+i[3]).toFixed(2)+"%":"-"}</td></tr>`).join("");
+ const K=LIVE&&LIVE.track&&LIVE.track.length?LIVE.track:(LIVE?[]:DEMO_TRACK);
+ $("#track").innerHTML=K.length?K.map(d=>`<div class="rc"><div class="rh"><b>${d.date}</b><span class="badge ${d.hit_rate>=50?"BUY":"SELL"}">${t("Hit rate")} ${d.hit_rate}%</span></div>${d.picks.map(p=>`<span class="why ${p.hit?"up":"dn"}">${p.symbol} ${p.change>0?"+":""}${p.change}% ${p.hit?"✓":"✗"}</span>`).join("")}</div>`).join(""):`<small>${t("Tracking starts tomorrow")}</small>`}
+let LIVE=null;
+const getNews=()=>LIVE?LIVE.news.map(n=>[n.title,n.source,Math.max(1,Math.round((Date.now()/1000-n.ts)/60)),n.coins,n.people,n.mood,n.launch,n.link]):NEWS;
+const getDex=()=>LIVE?LIVE.dex.map(d=>[d.chain,d.symbol,d.name,d.price,d.liq,d.vol,d.change,d.age_h,d.risk]):DEX;
+const getUp=()=>LIVE?LIVE.upcoming.map(u=>[u.title,u.status,u.outlook,(u.notes[0]||"Binance announcement")]):UP;
+async function load(){try{const r=await fetch("/api/data",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();if(!d.top.length)throw 0;LIVE=d}catch(e){LIVE=null}
+ render();renderNews();renderDex();renderUp();renderRadar()}
+$("#lang").onclick=()=>{lang=lang=="en"?"ar":"en";applyLang()};renderSrc();load();setInterval(load,60000);setInterval(tick,4000);
+</script></body></html>
